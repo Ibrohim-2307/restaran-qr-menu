@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A0A0C" />
+  <title>SAFFRON — Zamonaviy QR Menyu</title>
+  <meta name="description" content="SAFFRON Modern Uzbek & Grill House — Interaktiv zamonaviy restoran QR-menyusi" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Elegant Splash Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-emblem">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.5" stroke-dasharray="182" class="emblem-ring"/>
+          <path d="M32 14C32 14 23 23.5 23 33C23 38.5 27 43 32 43C37 43 41 38.5 41 33C41 23.5 32 14 32 14Z" stroke="currentColor" stroke-width="1.5" class="emblem-flame"/>
+          <path d="M32 23C32 23 28 28 28 33.5C28 36 29.8 38 32 38C34.2 38 36 36 36 33.5C36 28 32 23 32 23Z" fill="currentColor" opacity="0.25"/>
+          <line x1="32" y1="43" x2="32" y2="50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="preloader-brand">SAFFRON</div>
+      <div class="preloader-sub">MODERN UZBEK &amp; GRILL</div>
+      <div class="preloader-line"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Top Golden Scroll Progress Bar -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="app-shell">
+
+    <!-- Top Floating Navigation Bar -->
+    <header id="topNav" class="top-nav">
+      <div class="top-nav-inner">
+        <div class="brand-mini">
+          <span class="brand-dot"></span>
+          <span class="brand-mini-name">SAFFRON</span>
+          <span class="table-pill" id="tableBadge" title="Stol raqami">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+            <span id="tableNumberText">Stol #07</span>
+          </span>
+        </div>
+
+        <div class="nav-actions">
+          <!-- Language Switcher (full on desktop, compact cycle on mobile) -->
+          <div class="lang-switch" role="group" aria-label="Til tanlash">
+            <button class="lang-btn active" data-lang="uz">UZ</button>
+            <button class="lang-btn" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button id="langCycleBtn" class="lang-cycle-btn" aria-label="Tilni almashtirish" title="Tilni almashtirish">UZ</button>
+
+          <!-- QR Studio Button -->
+          <button id="openQrBtn" class="icon-btn" aria-label="QR Kod Studiyasi" title="Stol QR Kodi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h2v2h-2zM20 14h1v2h-1zM14 20h2v1h-2zM18 18h3v3h-3z"/></svg>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="themeToggle" class="icon-btn" aria-label="Mavzuni o'zgartirish" title="Tungi / Kunduzgi rejim">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Parallax Luxury Hero Section with Live Golden Embers -->
+    <section class="hero" id="heroSection">
+      <div class="hero-bg-wrap">
+        <img src="assets/images/hero-bg.jpg" alt="SAFFRON Restaurant" class="hero-bg-img" id="heroParallaxImg" />
+        <canvas id="heroEmbers" class="hero-embers" aria-hidden="true"></canvas>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-status-row">
+          <span class="status-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="openNow">Ochiq • 10:00 – 23:30</span>
+          </span>
+          <span class="halal-badge">✦ 100% HALOL</span>
+        </div>
+
+        <h1 class="hero-title">SAFFRON</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          Zamonaviy O'zbek va Yevropa oshxonasi • Mangal &amp; Steyk
+        </p>
+
+        <!-- Quick Action Pills -->
+        <div class="hero-actions">
+          <button id="callWaiterBtn" class="btn-glass">
+            <svg class="bell-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span data-i18n="callWaiter">Ofitsiant chaqirish</span>
+          </button>
+          <a href="#menuAnchor" class="btn-gold">
+            <span data-i18n="exploreMenu">Menyuni ko'rish</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non-Sticky Clean Search Bar -->
+    <div id="menuAnchor"></div>
+    <div class="search-section">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Taom yoki tarkib bo'yicha qidirish..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
+          <button id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Tozalash">✕</button>
+        </div>
+        <!-- Grid / Compact List Toggle -->
+        <div class="view-toggle" role="group" aria-label="Ko'rinish rejimi">
+          <button class="view-btn active" data-view="grid" title="Katta kartalar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button class="view-btn" data-view="list" title="Ixcham ro'yxat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ultra-Slim Sticky Category Bar ONLY -->
+    <div class="sticky-controls" id="stickyControls">
+      <div class="controls-inner">
+        <div class="category-bar-wrap">
+          <div class="category-bar" id="categoryBar" role="tablist">
+            <div class="category-glider" id="categoryGlider"></div>
+            <!-- Categories rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Menu Grid -->
+    <main class="menu-container" id="menuContainer">
+      <!-- Category sections & dish cards rendered dynamically -->
+    </main>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">🍽️</div>
+      <h3 data-i18n="emptyTitle">Taom topilmadi</h3>
+      <p data-i18n="emptyDesc">Boshqa kalit so'z bilan izlab ko'ring yoki filtrlarni tozalang.</p>
+      <button id="resetFiltersBtn" class="btn-gold" data-i18n="resetFilters">Filtrlarni tozalash</button>
+    </div>
+
+    <!-- Restaurant Footer -->
+    <footer class="site-footer">
+      <div class="footer-brand">SAFFRON</div>
+      <p class="footer-address" data-i18n="footerAddress">Toshkent sh., Amir Temur shoh ko'chasi, 108 • +998 71 200 77 77</p>
+      <p class="footer-note" data-i18n="footerNote">Barcha narxlar so'mda ko'rsatilgan. Xizmat haqi 10%.</p>
+      <div class="footer-credit">
+        <span>Powered by <strong>QR Menu Studio</strong></span>
+      </div>
+      <div class="footer-links">
+        <a href="panel.html" class="panel-demo-link">
+          <span>👨‍🍳</span>
+          <span data-i18n="panelLinkLabel">Ofitsiant paneli</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Live Active Order Floating Banner -->
+  <div id="activeOrderBanner" class="active-order-banner hidden" role="status" aria-live="polite">
+    <button id="openOrderTrackerBtn" class="active-order-banner-btn">
+      <div class="order-banner-left">
+        <span class="order-pulse-dot"></span>
+        <div class="order-banner-text">
+          <span class="order-banner-id" id="bannerOrderId">ORD-1001</span>
+          <span class="order-banner-status" id="bannerOrderStatus">🆕 Yuborildi</span>
+        </div>
+      </div>
+      <span class="order-banner-chevron">›</span>
+    </button>
+  </div>
+
+  <!-- Floating Bottom Cart Bar -->
+  <div id="floatingCart" class="floating-cart hidden" role="region" aria-label="Savat">
+    <button id="openCartBtn" class="floating-cart-btn">
+      <div class="cart-btn-left">
+        <span class="cart-count-badge" id="floatingCartCount">0</span>
+        <div class="cart-btn-labels">
+          <span class="cart-btn-title" data-i18n="myOrder">Mening tanlovim</span>
+          <span class="cart-btn-sub" id="floatingCartSub">Stol #07</span>
+        </div>
+      </div>
+      <div class="cart-btn-right">
+        <span class="cart-total-price" id="floatingCartTotal">0 so'm</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </button>
+  </div>
+
+  <!-- Interactive Full-Screen Story Viewer Modal -->
+  <div id="storyModal" class="story-backdrop" aria-hidden="true">
+    <div class="story-viewer" role="dialog" aria-modal="true">
+      <div class="story-progress-bars" id="storyProgressBars"></div>
+      <div class="story-header">
+        <div class="story-author">
+          <span class="story-brand-dot">S</span>
+          <div>
+            <div class="story-author-name">SAFFRON</div>
+            <div class="story-author-sub" id="storySubtitle">Chef's Special</div>
+          </div>
+        </div>
+        <button class="story-close-btn" id="closeStoryModal" aria-label="Yopish">✕</button>
+      </div>
+
+      <div class="story-media-wrap">
+        <img id="storyImage" src="" alt="Story" class="story-img" />
+        <div class="story-gradient"></div>
+      </div>
+
+      <!-- Tap zones for prev/next -->
+      <div class="story-tap-prev" id="storyTapPrev"></div>
+      <div class="story-tap-next" id="storyTapNext"></div>
+
+      <div class="story-footer-content">
+        <span class="story-pill-tag" id="storyTag"></span>
+        <h3 class="story-title" id="storyTitle"></h3>
+        <p class="story-desc" id="storyDesc"></p>
+        <button id="storyCtaBtn" class="btn-gold full-width">
+          <span id="storyCtaText">Taomni ko'rish</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dish Detail Bottom-Sheet Modal -->
+  <div id="dishModal" class="modal-backdrop" aria-hidden="true">
+    <div class="sheet-modal" role="dialog" aria-modal="true">
+      <div class="sheet-handle" id="dishSheetHandle"><span></span></div>
+      <button class="modal-close-btn" id="closeDishModal" aria-label="Yopish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="dish-modal-scroll" id="dishModalBody">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="dish-modal-footer">
+        <div class="qty-stepper large">
+          <button id="modalQtyMinus" class="qty-btn" aria-label="Kamaytirish">−</button>
+          <span id="modalQtyValue" class="qty-val">1</span>
+          <button id="modalQtyPlus" class="qty-btn" aria-label="Ko'paytirish">+</button>
+        </div>
+        <button id="modalAddToCart" class="btn-gold modal-add-btn">
+          <span data-i18n="addToCart">Qo'shish</span>
+          <span id="modalTotalPrice">0 so'm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer Modal (with Upsell + Split-Bill Calculator) -->
+  <div id="cartModal" class="modal-backdrop" aria-hidden="true">
+    <div class="sheet-modal cart-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"><span></span></div>
+      <div class="sheet-header">
+        <div>
+          <h3 data-i18n="myOrder">Mening tanlovim</h3>
+          <span class="sheet-sub" id="cartTableLabel">Stol #07 • SAFFRON</span>
+        </div>
+        <div class="sheet-header-actions">
+          <button id="clearCartBtn" class="text-danger-btn" data-i18n="clearAll">Tozalash</button>
+          <button class="modal-close-inline" id="closeCartModal" aria-label="Yopish">✕</button>
+        </div>
+      </div>
+
+      <div class="cart-scroll-area">
+        <div class="cart-body" id="cartItemsContainer">
+          <!-- Cart items rendered dynamically -->
+        </div>
+
+        <!-- Enhanced Customer Notes & Dislikes -->
+        <div class="cart-prefs-section" id="cartPrefsSection">
+          <div class="prefs-header">
+            <span class="prefs-icon">⚠️</span>
+            <span class="prefs-title" data-i18n="prefsTitle">Izoh va yoqtirmaydigan narsalar</span>
+          </div>
+          <div class="dislike-chips-grid" id="dislikeChipsGrid">
+            <!-- Quick dislike chips rendered dynamically -->
+          </div>
+          <textarea id="orderNoteInput" class="cart-note-textarea" rows="2" placeholder="Qo'shimcha istak yoki yoqtirmaydigan mahsulotlarni yozing..." data-i18n-placeholder="notePlaceholder"></textarea>
+        </div>
+      </div>
+
+      <div class="cart-footer" id="cartFooter">
+        <!-- Smart Split-Bill Row -->
+        <div class="split-bill-bar" id="splitBillBar">
+          <span class="split-label" data-i18n="splitLabel">👥 Hisobni bo'lish:</span>
+          <div class="split-pills" id="splitPills">
+            <button class="split-pill active" data-split="1">1</button>
+            <button class="split-pill" data-split="2">2</button>
+            <button class="split-pill" data-split="3">3</button>
+            <button class="split-pill" data-split="4">4</button>
+            <button class="split-pill" data-split="6">6</button>
+          </div>
+          <span class="split-per-person hidden" id="splitPerPerson"></span>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span data-i18n="subtotal">Taomlar narxi</span>
+            <span id="cartSubtotal">0 so'm</span>
+          </div>
+          <div class="summary-row">
+            <span data-i18n="serviceFee">Xizmat haqi (10%)</span>
+            <span id="cartServiceFee">0 so'm</span>
+          </div>
+          <div class="summary-row total">
+            <span data-i18n="grandTotal">Jami to'lov</span>
+            <span id="cartGrandTotal">0 so'm</span>
+          </div>
+        </div>
+        <div class="cart-cta-row">
+          <button id="submitOrderBtn" class="btn-gold full-width">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span data-i18n="showToWaiter">Buyurtma berish — Oshxonaga yuborish</span>
+          </button>
+          <button id="showWaiterBtn" class="btn-subtle-ticket" data-i18n="previewTicket">Varaqani ko'rish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart Waiter Service Quick-Action Sheet -->
+  <div id="serviceModal" class="modal-backdrop" aria-hidden="true">
+    <div class="center-modal service-modal" role="dialog" aria-modal="true">
+      <div class="qr-studio-top">
+        <div>
+          <span class="section-eyebrow" id="serviceTableEyebrow">STOL #07</span>
+          <h3 data-i18n="serviceTitle">Qanday yordam kerak?</h3>
+        </div>
+        <button class="modal-close-inline" id="closeServiceModal" aria-label="Yopish">✕</button>
+      </div>
+      <div class="service-grid">
+        <button class="service-tile" data-service="waiter">
+          <span class="service-emoji">🛎️</span>
+          <strong data-i18n="srvWaiter">Ofitsiant chaqirish</strong>
+          <small data-i18n="srvWaiterSub">Buyurtma yoki savol uchun</small>
+        </button>
+        <button class="service-tile" data-service="bill">
+          <span class="service-emoji">🧾</span>
+          <strong data-i18n="srvBill">Hisob (Chek)</strong>
+          <small data-i18n="srvBillSub">Naqd yoki karta (Terminal)</small>
+        </button>
+        <button class="service-tile" data-service="tea">
+          <span class="service-emoji">🫖</span>
+          <strong data-i18n="srvTea">Choy / Suv</strong>
+          <small data-i18n="srvTeaSub">Yangi choynak yoki muz</small>
+        </button>
+        <button class="service-tile" data-service="cutlery">
+          <span class="service-emoji">🍽️</span>
+          <strong data-i18n="srvCutlery">Anjomlar</strong>
+          <small data-i18n="srvCutlerySub">Salfetka, vilka, pichoq</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Waiter Order Ticket View -->
+  <div id="waiterModal" class="modal-backdrop" aria-hidden="true">
+    <div class="center-modal waiter-ticket" role="dialog" aria-modal="true">
+      <button class="modal-close-inline float-right" id="closeWaiterModal" aria-label="Yopish">✕</button>
+      <div class="ticket-header">
+        <div class="ticket-badge" id="ticketTableBadge">STOL #07</div>
+        <h3 data-i18n="waiterOrderTitle">Buyurtma varaqasi</h3>
+        <p data-i18n="waiterOrderSub">Ushbu ekranni ofitsiantga ko'rsating</p>
+      </div>
+      <div class="ticket-divider"></div>
+      <div class="ticket-list" id="waiterTicketList"></div>
+      <div class="ticket-note hidden" id="waiterTicketNote"></div>
+      <div class="ticket-divider"></div>
+      <div class="ticket-total-row">
+        <span data-i18n="grandTotal">Jami (10% bilan)</span>
+        <strong id="waiterTicketTotal">0 so'm</strong>
+      </div>
+      <div class="ticket-actions">
+        <button id="confirmWaiterCallBtn" class="btn-gold full-width">
+          <span data-i18n="sendToWaiter">Buyurtma berish — Oshxonaga yuborish</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Order Status Tracker Modal -->
+  <div id="orderTrackerModal" class="modal-backdrop" aria-hidden="true">
+    <div class="center-modal tracker-modal" role="dialog" aria-modal="true">
+      <div class="qr-studio-top">
+        <div>
+          <span class="tracker-live-pill" id="trackerLivePill">
+            <span class="pulse-dot"></span>
+            <span id="trackerLiveText" data-i18n="trackerLive">Jonli kuzatuv</span>
+          </span>
+          <h3 data-i18n="trackerTitle">Buyurtma holati</h3>
+        </div>
+        <button class="modal-close-inline" id="closeTrackerModal" aria-label="Yopish">✕</button>
+      </div>
+
+      <div class="tracker-order-meta">
+        <span class="tracker-order-id" id="trackerOrderId">#ORD-1001</span>
+        <span class="tracker-table-pill" id="trackerTableBadge">STOL #07</span>
+      </div>
+
+      <div class="tracker-steps" id="trackerSteps">
+        <div class="tracker-step" data-step="new">
+          <div class="step-dot">🆕</div>
+          <div class="step-info">
+            <strong data-i18n="statusNew">🆕 Yuborildi</strong>
+          </div>
+        </div>
+        <div class="tracker-step" data-step="preparing">
+          <div class="step-dot">🔥</div>
+          <div class="step-info">
+            <strong data-i18n="statusPreparing">🔥 Tayyorlanmoqda</strong>
+          </div>
+        </div>
+        <div class="tracker-step" data-step="ready">
+          <div class="step-dot">✅</div>
+          <div class="step-info">
+            <strong data-i18n="statusReady">✅ Tayyor, ofitsiant olib kelmoqda</strong>
+          </div>
+        </div>
+        <div class="tracker-step" data-step="served">
+          <div class="step-dot">🏁</div>
+          <div class="step-info">
+            <strong data-i18n="statusServed">🏁 Yetkazildi</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracker-summary-box" id="trackerSummaryBox"></div>
+
+      <div class="tracker-actions">
+        <button id="trackerBackBtn" class="btn-gold full-width" data-i18n="trackerClose">Menyuga qaytish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Studio Modal -->
+  <div id="qrModal" class="modal-backdrop" aria-hidden="true">
+    <div class="center-modal qr-studio-modal" role="dialog" aria-modal="true">
+      <div class="qr-studio-top">
+        <div>
+          <span class="section-eyebrow">QR MENU STUDIO</span>
+          <h3 data-i18n="qrStudioTitle">Stol uchun QR-kod</h3>
+        </div>
+        <button class="modal-close-inline" id="closeQrModal" aria-label="Yopish">✕</button>
+      </div>
+
+      <div class="qr-controls">
+        <label for="qrTableInput" data-i18n="qrTableLabel">Stol raqami:</label>
+        <div class="qr-input-group">
+          <input type="number" id="qrTableInput" min="1" max="99" value="7" />
+          <button id="updateQrBtn" class="btn-gold-sm" data-i18n="qrGenerate">Yangilash</button>
+        </div>
+      </div>
+
+      <!-- Printable Luxury Table Tent Card -->
+      <div class="qr-card-preview" id="printableQrCard">
+        <div class="qr-card-border">
+          <div class="qr-card-brand">SAFFRON</div>
+          <div class="qr-card-sub">MODERN UZBEK &amp; GRILL</div>
+          <div class="qr-canvas-box" id="qrCodeContainer"></div>
+          <div class="qr-card-cta">MENYUNI KO'RISH UCHUN SKANERLANG</div>
+          <div class="qr-card-table" id="qrCardTableBadge">STOL #07</div>
+        </div>
+      </div>
+
+      <!-- Active QR URL Preview -->
+      <div class="qr-active-url-box" id="qrActiveUrlBox">
+        <div class="qr-url-top">
+          <span class="qr-url-label" data-i18n="qrUrlLabel">Faol QR havola:</span>
+          <span class="qr-url-badge" id="qrUrlBadge">Lokal havola</span>
+        </div>
+        <div class="qr-url-value" id="qrUrlValue">http://localhost:8095/?stol=07</div>
+      </div>
+
+      <div class="qr-studio-actions">
+        <button id="downloadQrBtn" class="btn-glass full-width">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="qrDownload">PNG yuklab olish</span>
+        </button>
+        <button id="printQrBtn" class="btn-gold full-width">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-i18n="qrPrint">Chop etish</span>
+        </button>
+      </div>
+
+      <div class="qr-panel-footer">
+        <a href="panel.html" class="panel-demo-link full">
+          <span>👨‍🍳</span>
+          <span data-i18n="panelLinkLabel">Ofitsiant paneli</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

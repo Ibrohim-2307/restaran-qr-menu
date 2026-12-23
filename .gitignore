@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime data & tunnel logs
+data/orders.json
+data/calls.json
+data/public_url.txt
+data/tunnel.log
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
