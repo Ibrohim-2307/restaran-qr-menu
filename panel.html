@@ -1,261 +1,158 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#08080a" />
-  <title>SAFFRON — Ofitsiant va Oshxona Paneli</title>
-  <meta name="description" content="SAFFRON Modern Uzbek & Grill — Jonli Ofitsiant va Oshxona buyurtmalar boshqaruv paneli" />
+  <meta name="theme-color" content="#0d0f12" />
+  <title>SAFFRON — Buyurtmalar Paneli</title>
 
-  <!-- Google Fonts (same luxury typography as QR Menu) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/panel.css" />
 </head>
 <body>
-  <!-- Ambient Luxury Glow Background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-gold"></div>
-    <div class="orb orb-ember"></div>
-  </div>
-
-  <!-- Top Sticky Header -->
-  <header class="panel-header">
-    <div class="panel-header-inner">
-      <div class="brand-block">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" />
-            <path d="M32 14C32 14 23 23.5 23 33C23 38.5 27 43 32 43C37 43 41 38.5 41 33C41 23.5 32 14 32 14Z" stroke="currentColor" stroke-width="2" />
-            <path d="M32 23C32 23 28 28 28 33.5C28 36 29.8 38 32 38C34.2 38 36 36 36 33.5C36 28 32 23 32 23Z" fill="currentColor" opacity="0.3" />
-            <line x1="32" y1="43" x2="32" y2="50" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <span class="brand-name">SAFFRON</span>
-            <span class="brand-tag">KDS &amp; OFITSIANT</span>
-          </div>
-          <p class="brand-sub">Ofitsiant va Oshxona Jonli Paneli</p>
-        </div>
+  <!-- Single-Row Professional Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">SAFFRON</span>
+        <span class="brand-divider"></span>
+        <span class="brand-role">Oshxona &amp; Ofitsiant</span>
       </div>
 
-      <div class="header-controls">
-        <!-- Live Connection Status -->
-        <div id="connectionStatus" class="live-pill live-connecting" role="status" aria-live="polite">
-          <span class="live-dot"></span>
-          <span class="live-label">Ulanmoqda...</span>
-        </div>
+      <nav class="main-nav" aria-label="Bo'limlar">
+        <button class="nav-tab active" data-view="orders" type="button">Buyurtmalar</button>
+        <button class="nav-tab" data-view="tables" type="button">Stollar</button>
+        <button class="nav-tab" data-view="menu" type="button">Stop-list &amp; Narx</button>
+      </nav>
 
-        <!-- Sound Toggle -->
-        <button id="soundToggleBtn" class="ctrl-btn sound-on" type="button" aria-pressed="true" title="Yangi buyurtma va chaqiruv tovushi">
-          <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg class="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
-          <span class="ctrl-label" id="soundToggleLabel">Ovoz: Yoniq</span>
+      <div class="topbar-actions">
+        <span id="connectionStatus" class="conn-badge" role="status">
+          <span class="conn-dot"></span>
+          <span class="conn-text">Jonli</span>
+        </span>
+        <button id="soundToggleBtn" class="icon-btn" type="button" title="Ovozli bildirishnoma" aria-pressed="true">
+          <svg class="ic-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="ic-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
         </button>
-
-        <!-- Manual Refresh -->
-        <button id="refreshBtn" class="ctrl-btn icon-only" type="button" title="Hozir yangilash" aria-label="Hozir yangilash">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
+        <button id="refreshBtn" class="icon-btn" type="button" title="Yangilash">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         </button>
-
-        <!-- Back to Menu Link -->
-        <a href="index.html" class="ctrl-btn btn-menu-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>QR Menyu</span>
-        </a>
+        <a href="index.html" class="btn-outline-sm">← Menyu</a>
       </div>
     </div>
   </header>
 
-  <main class="panel-main">
-    <!-- Live KPI Counters -->
-    <section class="kpi-grid" aria-label="Jonli ko'rsatkichlar">
-      <div class="kpi-card kpi-new" id="kpiCardNew">
-        <div class="kpi-icon">🆕</div>
-        <div class="kpi-body">
-          <span class="kpi-label">Yangi buyurtmalar</span>
-          <span class="kpi-value" id="kpiNew">0</span>
-        </div>
+  <main class="container">
+    <!-- Slim KPI Metrics Strip -->
+    <section class="metrics" aria-label="Ko'rsatkichlar">
+      <div class="metric">
+        <span class="metric-label"><i class="dot dot-new"></i>Yangi</span>
+        <strong class="metric-val" id="kpiNew">0</strong>
       </div>
-
-      <div class="kpi-card kpi-preparing">
-        <div class="kpi-icon">🔥</div>
-        <div class="kpi-body">
-          <span class="kpi-label">Tayyorlanmoqda</span>
-          <span class="kpi-value" id="kpiPreparing">0</span>
-        </div>
+      <div class="metric">
+        <span class="metric-label"><i class="dot dot-prep"></i>Jarayonda</span>
+        <strong class="metric-val" id="kpiPreparing">0</strong>
       </div>
-
-      <div class="kpi-card kpi-ready">
-        <div class="kpi-icon">✅</div>
-        <div class="kpi-body">
-          <span class="kpi-label">Olib borishga tayyor</span>
-          <span class="kpi-value" id="kpiReady">0</span>
-        </div>
+      <div class="metric">
+        <span class="metric-label"><i class="dot dot-ready"></i>Tayyor</span>
+        <strong class="metric-val" id="kpiReady">0</strong>
       </div>
-
-      <div class="kpi-card kpi-total">
-        <div class="kpi-icon">✦</div>
-        <div class="kpi-body">
-          <span class="kpi-label">Bugungi jami</span>
-          <div class="kpi-total-row">
-            <span class="kpi-value" id="kpiTotal">0</span>
-            <span class="kpi-revenue" id="kpiRevenue">0 so'm</span>
-          </div>
+      <div class="metric metric-wide">
+        <span class="metric-label">Jami buyurtmalar</span>
+        <div class="metric-inline">
+          <strong class="metric-val" id="kpiTotal">0</strong>
+          <span class="metric-sum" id="kpiRevenue">0 so'm</span>
         </div>
       </div>
     </section>
 
-    <!-- Prominent Live Service Calls Banner -->
-    <section id="callsBanner" class="calls-banner hidden" aria-live="assertive" aria-label="Ofitsiant chaqiruvlari">
-      <div class="calls-banner-head">
-        <div class="calls-title-group">
-          <span class="calls-bell-pulse" aria-hidden="true">🔔</span>
-          <div>
-            <h2 class="calls-title">Ofitsiant chaqiruvlari</h2>
-            <p class="calls-sub">Mijozlar zudlik bilan e'tibor kutmoqda</p>
-          </div>
-        </div>
-        <span class="calls-count-badge" id="callsCountBadge">0 faol</span>
+    <!-- Active Waiter Calls Banner -->
+    <section id="callsBanner" class="calls-strip hidden" aria-live="assertive">
+      <div class="calls-strip-head">
+        <strong>Ofitsiant chaqiruvlari</strong>
+        <span id="callsCountBadge" class="calls-count">0</span>
       </div>
-      <div id="callsList" class="calls-list"></div>
+      <div id="callsList" class="calls-grid"></div>
     </section>
 
-    <!-- Main Panel View Switcher -->
-    <nav class="panel-views-nav" aria-label="Panel bo'limlari">
-      <button class="view-tab active" data-view="orders" type="button">
-        <span>📋 Buyurtmalar</span>
-      </button>
-      <button class="view-tab" data-view="tables" type="button">
-        <span>🪑 Stollar xaritasi</span>
-      </button>
-      <button class="view-tab" data-view="menu" type="button">
-        <span>🍽️ Stop-list / Narxlar</span>
-      </button>
-    </nav>
-
-    <!-- VIEW 1: LIVE ORDERS -->
-    <div id="viewOrders" class="panel-view active">
-      <!-- Filter Tabs & Meta Bar -->
-      <section class="toolbar" aria-label="Buyurtmalarni filtrlash">
-        <div class="filter-tabs" role="tablist">
-          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true" type="button">
-            <span>Hammasi</span>
-            <span class="tab-badge" id="countAll">0</span>
-          </button>
-          <button class="filter-tab" data-filter="new" role="tab" aria-selected="false" type="button">
-            <span>🆕 Yangi</span>
-            <span class="tab-badge" id="countNew">0</span>
-          </button>
-          <button class="filter-tab" data-filter="preparing" role="tab" aria-selected="false" type="button">
-            <span>🔥 Tayyorlanmoqda</span>
-            <span class="tab-badge" id="countPreparing">0</span>
-          </button>
-          <button class="filter-tab" data-filter="ready" role="tab" aria-selected="false" type="button">
-            <span>✅ Tayyor</span>
-            <span class="tab-badge" id="countReady">0</span>
-          </button>
-          <button class="filter-tab" data-filter="served" role="tab" aria-selected="false" type="button">
-            <span>🏁 Yetkazildi</span>
-            <span class="tab-badge" id="countServed">0</span>
-          </button>
+    <!-- VIEW: ORDERS -->
+    <section id="viewOrders" class="view-pane">
+      <div class="toolbar">
+        <div class="seg-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="all" type="button">Hammasi <span id="countAll">0</span></button>
+          <button class="filter-tab" data-filter="new" type="button">Yangi <span id="countNew">0</span></button>
+          <button class="filter-tab" data-filter="preparing" type="button">Jarayonda <span id="countPreparing">0</span></button>
+          <button class="filter-tab" data-filter="ready" type="button">Tayyor <span id="countReady">0</span></button>
+          <button class="filter-tab" data-filter="served" type="button">Yetkazildi <span id="countServed">0</span></button>
         </div>
 
-        <div class="toolbar-meta">
-          <button id="clearServedBtn" class="ctrl-btn btn-clear-served" type="button" title="Yetkazilgan va bekor qilinganlarni tozalash">
-            <span>🗑️ Yetkazilganlarni tozalash</span>
-          </button>
-          <span id="lastSyncText" class="sync-text">Yangilanmoqda...</span>
+        <div class="toolbar-right">
+          <span id="lastSyncText" class="sync-label"></span>
+          <button id="clearServedBtn" class="btn-ghost-danger" type="button">Yetkazilganlarni tozalash</button>
         </div>
-      </section>
-
-      <!-- Active table filter pill -->
-      <div id="tableFilterBanner" class="table-filter-banner hidden">
-        <span id="tableFilterLabel">STOL #07 buyurtmalari</span>
-        <button id="clearTableFilterBtn" type="button" class="btn-link-clear">Barchasini ko'rsatish ✕</button>
       </div>
 
-      <!-- Orders Grid -->
-      <section class="orders-section" aria-label="Buyurtmalar ro'yxati">
-        <div id="ordersGrid" class="orders-grid">
-          <!-- Rendered dynamically by js/panel.js -->
-        </div>
+      <div id="tableFilterBanner" class="table-filter-bar hidden">
+        <span id="tableFilterLabel"></span>
+        <button id="clearTableFilterBtn" type="button">Barchasini ko'rsatish</button>
+      </div>
 
-        <!-- Empty State -->
-        <div id="emptyState" class="empty-state hidden">
-          <div class="empty-emblem">✦</div>
-          <h3 id="emptyTitle" class="empty-title">Hozircha buyurtmalar yo'q</h3>
-          <p id="emptyDesc" class="empty-desc">
-            Mijozlar QR menyu orqali buyurtma yuborgan zahoti u shu yerda ovozli signal bilan paydo bo'ladi.
-          </p>
-        </div>
-      </section>
-    </div>
+      <div id="ordersGrid" class="orders-grid"></div>
 
-    <!-- VIEW 2: TABLES MAP -->
-    <div id="viewTables" class="panel-view hidden">
-      <div class="view-section-head">
+      <div id="emptyState" class="empty-state hidden">
+        <h3 id="emptyTitle">Hozircha buyurtmalar yo'q</h3>
+        <p id="emptyDesc">Mijoz QR menyu orqali buyurtma yuborgan zahoti u shu yerda ko'rinadi.</p>
+      </div>
+    </section>
+
+    <!-- VIEW: TABLES -->
+    <section id="viewTables" class="view-pane hidden">
+      <div class="pane-head">
         <div>
-          <h2 class="view-section-title">🪑 Stollar xaritasi</h2>
-          <p class="view-section-sub">Band stollar, faol buyurtmalar va hisob summasi. Istalgan stolni bosing — buyurtmalari ochiladi.</p>
+          <h2>Stollar xaritasi</h2>
+          <p>Stol ustiga bossangiz, shu stolning buyurtmalari ochiladi.</p>
         </div>
-        <div class="table-legend">
-          <span class="legend-item"><i class="dot-free"></i> Bo'sh</span>
-          <span class="legend-item"><i class="dot-busy"></i> Faol</span>
-          <span class="legend-item"><i class="dot-ready"></i> Tayyor</span>
-          <span class="legend-item"><i class="dot-call"></i> Chaqiruv</span>
+        <div class="legend">
+          <span><i class="dot dot-free"></i>Bo'sh</span>
+          <span><i class="dot dot-prep"></i>Faol</span>
+          <span><i class="dot dot-ready"></i>Tayyor</span>
+          <span><i class="dot dot-call"></i>Chaqiruv</span>
         </div>
       </div>
       <div id="tablesGrid" class="tables-grid"></div>
-    </div>
+    </section>
 
-    <!-- VIEW 3: STOP-LIST & PRICE EDITOR -->
-    <div id="viewMenu" class="panel-view hidden">
-      <div class="view-section-head">
+    <!-- VIEW: STOP-LIST & PRICES -->
+    <section id="viewMenu" class="view-pane hidden">
+      <div class="pane-head">
         <div>
-          <h2 class="view-section-title">🍽️ Stop-list va Narxlar</h2>
-          <p class="view-section-sub">Tugagan taomni o'chirib qo'ysangiz, mijozlar telefonida darhol "Tugagan" bo'lib ko'rinadi.</p>
+          <h2>Stop-list va Narxlar</h2>
+          <p>O'zgarishlar mijozlar QR-menyusiga avtomatik sinxronlanadi.</p>
         </div>
-        <span class="stop-count-pill" id="stopListCountPill">0 ta tugagan</span>
+        <span id="stopListCountPill" class="stop-pill">0 ta tugagan</span>
       </div>
       <div id="menuAdminList" class="menu-admin-grid"></div>
-    </div>
+    </section>
   </main>
 
-  <!-- Printable Receipt Modal -->
-  <div id="receiptModal" class="receipt-backdrop hidden" aria-hidden="true">
+  <!-- Printable Thermal Receipt Modal -->
+  <div id="receiptModal" class="modal-backdrop hidden" aria-hidden="true">
     <div class="receipt-dialog" role="dialog" aria-modal="true">
-      <div class="receipt-actions-top">
-        <span>🖨️ Buyurtma cheki</span>
-        <button id="closeReceiptBtn" class="ctrl-btn icon-only" type="button" aria-label="Yopish">✕</button>
+      <div class="receipt-top">
+        <strong>Buyurtma cheki</strong>
+        <button id="closeReceiptBtn" class="icon-btn" type="button" aria-label="Yopish">✕</button>
       </div>
       <div id="printableReceipt" class="receipt-paper"></div>
-      <div class="receipt-actions-bottom">
-        <button id="printReceiptBtn" class="btn-print-receipt" type="button">🖨️ Chop etish</button>
-        <button id="dismissReceiptBtn" class="ctrl-btn" type="button">Yopish</button>
+      <div class="receipt-bottom">
+        <button id="printReceiptBtn" class="btn-primary" type="button">Chop etish</button>
+        <button id="dismissReceiptBtn" class="btn-outline-sm" type="button">Yopish</button>
       </div>
     </div>
   </div>
 
-  <!-- Floating Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="js/data.js"></script>
