@@ -6,6 +6,7 @@ __pycache__/
 # Runtime data & tunnel logs
 data/orders.json
 data/calls.json
+data/menu_state.json
 data/public_url.txt
 data/tunnel.log
 *.log

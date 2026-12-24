@@ -24,6 +24,7 @@ DATA_DIR = ROOT_DIR / "data"
 ORDERS_FILE = DATA_DIR / "orders.json"
 CALLS_FILE = DATA_DIR / "calls.json"
 PUBLIC_URL_FILE = DATA_DIR / "public_url.txt"
+MENU_STATE_FILE = DATA_DIR / "menu_state.json"
 
 VALID_ORDER_STATUSES = {"new", "preparing", "ready", "served", "cancelled"}
 VALID_CALL_STATUSES = {"active", "done"}
@@ -54,6 +55,7 @@ CUSTOM_MIME_TYPES = {
 
 _orders_lock = threading.Lock()
 _calls_lock = threading.Lock()
+_menu_state_lock = threading.Lock()
 
 
 def utc_now_iso() -> str:
@@ -109,6 +111,19 @@ def _next_id(records: list[dict[str, Any]], prefix: str, start: int = 1001) -> s
             if num > max_num:
                 max_num = num
     return f"{prefix}-{max_num + 1}"
+
+
+def _read_json_dict(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        raw = path.read_text(encoding="utf-8").strip()
+        if not raw:
+            return {}
+        data = json.loads(raw)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
 
 
 def _read_public_url() -> str:
@@ -206,6 +221,9 @@ class SaffronRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/public-url":
             self._send_json(HTTPStatus.OK, {"url": _read_public_url()})
             return
+        if path == "/api/menu-state":
+            self._handle_get_menu_state()
+            return
         if path.startswith("/api/"):
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "API endpoint not found"})
             return
@@ -235,6 +253,10 @@ class SaffronRequestHandler(BaseHTTPRequestHandler):
         if path.startswith("/api/calls/"):
             call_id = unquote(path[len("/api/calls/"):])
             self._handle_patch_call(call_id)
+            return
+        if path.startswith("/api/menu-state/"):
+            dish_id = unquote(path[len("/api/menu-state/"):])
+            self._handle_patch_menu_state(dish_id)
             return
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "API endpoint not found"})
 
@@ -449,6 +471,51 @@ class SaffronRequestHandler(BaseHTTPRequestHandler):
             _atomic_write_json(CALLS_FILE, new_calls)
 
         self._send_json(HTTPStatus.OK, {"deleted": call_id, "remaining": len(new_calls)})
+
+    # ---- Menu Stop-List & Price Overrides API ----
+
+    def _handle_get_menu_state(self) -> None:
+        with _menu_state_lock:
+            state = _read_json_dict(MENU_STATE_FILE)
+        self._send_json(HTTPStatus.OK, {"overrides": state})
+
+    def _handle_patch_menu_state(self, dish_id: str) -> None:
+        body, err = self._read_json_body()
+        if err or body is None:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": err or "Invalid request"})
+            return
+
+        dish_id = dish_id.strip()
+        if not dish_id:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid dish_id"})
+            return
+
+        with _menu_state_lock:
+            state = _read_json_dict(MENU_STATE_FILE)
+            entry = state.get(dish_id, {})
+            if not isinstance(entry, dict):
+                entry = {}
+
+            if "available" in body:
+                entry["available"] = bool(body["available"])
+            if "price" in body:
+                if body["price"] is None or body["price"] == "":
+                    entry.pop("price", None)
+                else:
+                    try:
+                        p = int(round(float(body["price"])))
+                        if p < 0:
+                            raise ValueError("negative")
+                        entry["price"] = p
+                    except (TypeError, ValueError):
+                        self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid price"})
+                        return
+
+            entry["updatedAt"] = utc_now_iso()
+            state[dish_id] = entry
+            _atomic_write_json(MENU_STATE_FILE, state)
+
+        self._send_json(HTTPStatus.OK, {"dishId": dish_id, "state": entry, "overrides": state})
 
     # ---- Static File Serving ----
 

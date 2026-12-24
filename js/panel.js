@@ -12,6 +12,9 @@
     orders: [],
     calls: [],
     activeFilter: 'all',
+    activeView: 'orders',
+    tableFilter: null,
+    menuOverrides: {},
     soundEnabled: localStorage.getItem(SOUND_PREF_KEY) !== 'off',
     isPolling: false,
     initialized: false,
@@ -50,6 +53,22 @@
     emptyTitle: document.getElementById('emptyTitle'),
     emptyDesc: document.getElementById('emptyDesc'),
     toastContainer: document.getElementById('toastContainer'),
+    viewTabs: document.querySelectorAll('.view-tab'),
+    viewOrders: document.getElementById('viewOrders'),
+    viewTables: document.getElementById('viewTables'),
+    viewMenu: document.getElementById('viewMenu'),
+    tablesGrid: document.getElementById('tablesGrid'),
+    menuAdminList: document.getElementById('menuAdminList'),
+    stopListCountPill: document.getElementById('stopListCountPill'),
+    clearServedBtn: document.getElementById('clearServedBtn'),
+    tableFilterBanner: document.getElementById('tableFilterBanner'),
+    tableFilterLabel: document.getElementById('tableFilterLabel'),
+    clearTableFilterBtn: document.getElementById('clearTableFilterBtn'),
+    receiptModal: document.getElementById('receiptModal'),
+    printableReceipt: document.getElementById('printableReceipt'),
+    closeReceiptBtn: document.getElementById('closeReceiptBtn'),
+    dismissReceiptBtn: document.getElementById('dismissReceiptBtn'),
+    printReceiptBtn: document.getElementById('printReceiptBtn'),
   };
 
   /* ------------------------------------------------------------------------
@@ -402,6 +421,7 @@
 
     const filtered = state.orders
       .filter((order) => {
+        if (state.tableFilter && normalizeTableNum(order.table) !== state.tableFilter) return false;
         if (state.activeFilter === 'all') return true;
         return normalizeStatus(order.status) === state.activeFilter;
       })
@@ -412,8 +432,17 @@
         return parseTimestamp(b.createdAt) - parseTimestamp(a.createdAt);
       });
 
+    if (el.tableFilterBanner) {
+      el.tableFilterBanner.classList.toggle('hidden', !state.tableFilter);
+      if (state.tableFilter) {
+        el.tableFilterLabel.textContent = `🪑 STOL #${state.tableFilter} buyurtmalari`;
+      }
+    }
+
     const sig =
       state.activeFilter +
+      '::' +
+      (state.tableFilter || '') +
       '::' +
       JSON.stringify(
         filtered.map((o) => [
@@ -509,6 +538,7 @@
             <div class="order-head">
               <div class="table-badge">${escapeHtml(formatTableBadge(order.table))}</div>
               <div class="order-meta-right">
+                <button class="btn-receipt-mini" type="button" data-action="open-receipt" data-id="${escapeHtml(order.id)}">🖨️ Chek</button>
                 <span class="status-pill ${meta.pillClass}">${meta.label}</span>
               </div>
             </div>
@@ -622,6 +652,7 @@
       renderKPIs();
       renderCalls();
       renderOrders();
+      renderTables();
     } catch (err) {
       setConnectionStatus('offline');
       el.lastSyncText.textContent = 'Server bilan aloqa qayta tiklanmoqda...';
@@ -729,6 +760,11 @@
     });
 
     el.ordersGrid.addEventListener('click', (e) => {
+      const receiptBtn = e.target.closest('[data-action="open-receipt"]');
+      if (receiptBtn) {
+        openReceipt(receiptBtn.getAttribute('data-id'));
+        return;
+      }
       const btn = e.target.closest('[data-action="set-status"]');
       if (!btn) return;
       const orderId = btn.getAttribute('data-id');
@@ -737,6 +773,80 @@
         updateOrderStatus(orderId, nextStatus);
       }
     });
+
+    el.viewTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const view = tab.getAttribute('data-view');
+        if (!view) return;
+        state.activeView = view;
+        el.viewTabs.forEach((t) => t.classList.toggle('active', t === tab));
+        el.viewOrders.classList.toggle('hidden', view !== 'orders');
+        el.viewTables.classList.toggle('hidden', view !== 'tables');
+        el.viewMenu.classList.toggle('hidden', view !== 'menu');
+        if (view === 'tables') renderTables();
+        if (view === 'menu') renderMenuAdmin();
+      });
+    });
+
+    if (el.clearServedBtn) {
+      el.clearServedBtn.addEventListener('click', clearServedOrders);
+    }
+    if (el.clearTableFilterBtn) {
+      el.clearTableFilterBtn.addEventListener('click', () => {
+        state.tableFilter = null;
+        renderOrders(true);
+      });
+    }
+    if (el.tablesGrid) {
+      el.tablesGrid.addEventListener('click', (e) => {
+        const tile = e.target.closest('[data-table-num]');
+        if (!tile) return;
+        const num = tile.getAttribute('data-table-num');
+        state.tableFilter = num;
+        state.activeFilter = 'all';
+        el.filterTabs.forEach((t) => {
+          const active = t.getAttribute('data-filter') === 'all';
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        state.activeView = 'orders';
+        el.viewTabs.forEach((t) => t.classList.toggle('active', t.getAttribute('data-view') === 'orders'));
+        el.viewOrders.classList.remove('hidden');
+        el.viewTables.classList.add('hidden');
+        el.viewMenu.classList.add('hidden');
+        renderOrders(true);
+      });
+    }
+    if (el.menuAdminList) {
+      el.menuAdminList.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-avail]');
+        if (toggleBtn) {
+          const dishId = toggleBtn.getAttribute('data-toggle-avail');
+          const cur = state.menuOverrides[dishId]?.available !== false;
+          updateMenuState(dishId, { available: !cur });
+          return;
+        }
+        const saveBtn = e.target.closest('[data-save-price]');
+        if (saveBtn) {
+          const dishId = saveBtn.getAttribute('data-save-price');
+          const input = el.menuAdminList.querySelector(`input[data-price-input="${dishId}"]`);
+          if (input) {
+            const val = parseInt(input.value, 10);
+            if (!isNaN(val) && val >= 0) {
+              updateMenuState(dishId, { price: val });
+            }
+          }
+        }
+      });
+    }
+    if (el.closeReceiptBtn) el.closeReceiptBtn.addEventListener('click', closeReceipt);
+    if (el.dismissReceiptBtn) el.dismissReceiptBtn.addEventListener('click', closeReceipt);
+    if (el.printReceiptBtn) el.printReceiptBtn.addEventListener('click', () => window.print());
+    if (el.receiptModal) {
+      el.receiptModal.addEventListener('click', (e) => {
+        if (e.target === el.receiptModal) closeReceipt();
+      });
+    }
 
     el.callsList.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action="accept-call"]');
@@ -757,10 +867,194 @@
     );
   }
 
+  /* ------------------------------------------------------------------------
+     Tables Map, Stop-List / Price Editor & Printable Receipt
+     ------------------------------------------------------------------------ */
+  function normalizeTableNum(table) {
+    const raw = String(table ?? '01').replace(/[^\d]/g, '');
+    return raw ? raw.padStart(2, '0') : '01';
+  }
+
+  function renderTables() {
+    if (!el.tablesGrid) return;
+    const nums = new Set();
+    for (let i = 1; i <= 12; i++) nums.add(String(i).padStart(2, '0'));
+    state.orders.forEach((o) => nums.add(normalizeTableNum(o.table)));
+    state.calls.forEach((c) => nums.add(normalizeTableNum(c.table)));
+
+    const sorted = Array.from(nums).sort();
+    el.tablesGrid.innerHTML = sorted
+      .map((num) => {
+        const tOrders = state.orders.filter(
+          (o) => normalizeTableNum(o.table) === num && normalizeStatus(o.status) !== 'cancelled'
+        );
+        const activeOrders = tOrders.filter((o) => normalizeStatus(o.status) !== 'served');
+        const hasReady = activeOrders.some((o) => normalizeStatus(o.status) === 'ready');
+        const hasCall = state.calls.some(
+          (c) => normalizeTableNum(c.table) === num && String(c.status || 'active').toLowerCase() === 'active'
+        );
+        const totalSum = activeOrders.reduce((s, o) => s + (Number(o.grandTotal) || 0), 0);
+
+        let stateClass = 'state-free';
+        let stateLabel = "Bo'sh";
+        if (hasCall) {
+          stateClass = 'state-call';
+          stateLabel = '🔔 Chaqiruv';
+        } else if (hasReady) {
+          stateClass = 'state-ready';
+          stateLabel = '✅ Tayyor';
+        } else if (activeOrders.length > 0) {
+          stateClass = 'state-busy';
+          stateLabel = `${activeOrders.length} faol`;
+        }
+
+        return `
+          <button type="button" class="table-tile ${stateClass}" data-table-num="${num}">
+            <div class="table-tile-top">
+              <span class="table-tile-num">STOL #${num}</span>
+              <span class="table-tile-state">${stateLabel}</span>
+            </div>
+            <div class="table-tile-meta">${tOrders.length > 0 ? `Jami buyurtma: ${tOrders.length} ta` : 'Buyurtma yo‘q'}</div>
+            <div class="table-tile-sum">${totalSum > 0 ? formatSum(totalSum) : '—'}</div>
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  async function fetchMenuState() {
+    try {
+      const res = await fetch('/api/menu-state', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      state.menuOverrides = data && typeof data.overrides === 'object' ? data.overrides : {};
+      renderMenuAdmin();
+    } catch (_) {}
+  }
+
+  function renderMenuAdmin() {
+    if (!el.menuAdminList || typeof DISHES === 'undefined') return;
+    let soldOutCount = 0;
+
+    el.menuAdminList.innerHTML = DISHES.map((dish) => {
+      const ov = state.menuOverrides[dish.id] || {};
+      const isAvail = ov.available !== false;
+      if (!isAvail) soldOutCount++;
+      const curPrice = typeof ov.price === 'number' ? ov.price : dish.price;
+      const name = (dish.name && (dish.name.uz || dish.name.ru || dish.name.en)) || dish.id;
+
+      return `
+        <div class="admin-dish-card ${isAvail ? '' : 'sold-out'}">
+          <img class="admin-dish-img" src="${escapeHtml(dish.image)}" alt="${escapeHtml(name)}" />
+          <div class="admin-dish-info">
+            <div class="admin-dish-name">${escapeHtml(name)}</div>
+            <div class="admin-price-row">
+              <input type="number" min="0" step="1000" class="admin-price-input" data-price-input="${escapeHtml(dish.id)}" value="${curPrice}" />
+              <button type="button" class="admin-save-price" data-save-price="${escapeHtml(dish.id)}">Saqlash</button>
+            </div>
+          </div>
+          <button type="button" class="toggle-avail-btn ${isAvail ? 'is-on' : 'is-off'}" data-toggle-avail="${escapeHtml(dish.id)}">
+            ${isAvail ? '✓ Mavjud' : '✕ Tugagan'}
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    if (el.stopListCountPill) {
+      el.stopListCountPill.textContent = `${soldOutCount} ta tugagan`;
+    }
+  }
+
+  async function updateMenuState(dishId, patch) {
+    try {
+      const res = await fetch(`/api/menu-state/${encodeURIComponent(dishId)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data && data.overrides) state.menuOverrides = data.overrides;
+      renderMenuAdmin();
+      showToast(
+        patch.available === false
+          ? 'Taom stop-listga olindi (Tugagan)'
+          : patch.available === true
+          ? 'Taom yana menyuda mavjud!'
+          : 'Narx muvaffaqiyatli yangilandi!'
+      );
+    } catch (_) {
+      showToast('Xatolik: saqlab bo‘lmadi', 'error');
+    }
+  }
+
+  async function clearServedOrders() {
+    if (!confirm('Yetkazilgan va bekor qilingan buyurtmalarni ro‘yxatdan tozalaysizmi?')) return;
+    try {
+      const res = await fetch('/api/orders', { method: 'DELETE' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      showToast(`🗑️ ${data.deletedCount || 0} ta buyurtma tozalandi`);
+      fetchDashboardData();
+    } catch (_) {
+      showToast('Xatolik: tozalab bo‘lmadi', 'error');
+    }
+  }
+
+  function openReceipt(orderId) {
+    const order = state.orders.find((o) => String(o.id) === String(orderId));
+    if (!order || !el.printableReceipt) return;
+    const items = Array.isArray(order.items) ? order.items : [];
+    const dislikes = Array.isArray(order.dislikes) ? order.dislikes : [];
+    const note = String(order.note || '').trim();
+    const dt = order.createdAt ? new Date(order.createdAt).toLocaleString('uz-UZ') : new Date().toLocaleString('uz-UZ');
+
+    const rowsHtml = items
+      .map((it) => {
+        const qty = Number(it.qty || 1);
+        const unit = Number(it.price || 0);
+        const name = escapeHtml(it.name || 'Taom');
+        return `<div class="rcp-row"><span>${qty}x ${name}</span><span>${formatSum(unit * qty)}</span></div>`;
+      })
+      .join('');
+
+    const noteHtml =
+      dislikes.length || note
+        ? `<div class="rcp-note"><strong>IZOH:</strong> ${escapeHtml([dislikes.join(', '), note].filter(Boolean).join(' • '))}</div>`
+        : '';
+
+    el.printableReceipt.innerHTML = `
+      <div class="rcp-brand">SAFFRON</div>
+      <div class="rcp-sub">MODERN UZBEK &amp; GRILL</div>
+      <div class="rcp-hr"></div>
+      <div class="rcp-row"><span>Buyurtma:</span><span>#${escapeHtml(order.id)}</span></div>
+      <div class="rcp-row"><span>Stol:</span><span>${escapeHtml(formatTableBadge(order.table))}</span></div>
+      <div class="rcp-row"><span>Sana:</span><span>${escapeHtml(dt)}</span></div>
+      <div class="rcp-hr"></div>
+      ${rowsHtml}
+      ${noteHtml}
+      <div class="rcp-hr"></div>
+      <div class="rcp-row"><span>Taomlar:</span><span>${formatSum(order.subtotal || 0)}</span></div>
+      <div class="rcp-row"><span>Xizmat (10%):</span><span>${formatSum(order.serviceFee || 0)}</span></div>
+      <div class="rcp-row bold"><span>JAMI:</span><span>${formatSum(order.grandTotal || 0)}</span></div>
+      <div class="rcp-foot">Tashrifingiz uchun rahmat!<br/>Yoqimli ishtaha ✦</div>
+    `;
+
+    el.receiptModal.classList.remove('hidden');
+    el.receiptModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeReceipt() {
+    if (!el.receiptModal) return;
+    el.receiptModal.classList.add('hidden');
+    el.receiptModal.setAttribute('aria-hidden', 'true');
+  }
+
   function init() {
     updateSoundUI();
     bindEvents();
     fetchDashboardData();
+    fetchMenuState();
     setInterval(fetchDashboardData, POLL_INTERVAL_MS);
     setInterval(refreshElapsedLabels, 15000);
   }

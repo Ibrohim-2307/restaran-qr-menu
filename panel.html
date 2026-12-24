@@ -139,56 +139,126 @@
       <div id="callsList" class="calls-list"></div>
     </section>
 
-    <!-- Filter Tabs & Meta Bar -->
-    <section class="toolbar" aria-label="Buyurtmalarni filtrlash">
-      <div class="filter-tabs" role="tablist">
-        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true" type="button">
-          <span>Hammasi</span>
-          <span class="tab-badge" id="countAll">0</span>
-        </button>
-        <button class="filter-tab" data-filter="new" role="tab" aria-selected="false" type="button">
-          <span>🆕 Yangi</span>
-          <span class="tab-badge" id="countNew">0</span>
-        </button>
-        <button class="filter-tab" data-filter="preparing" role="tab" aria-selected="false" type="button">
-          <span>🔥 Tayyorlanmoqda</span>
-          <span class="tab-badge" id="countPreparing">0</span>
-        </button>
-        <button class="filter-tab" data-filter="ready" role="tab" aria-selected="false" type="button">
-          <span>✅ Tayyor</span>
-          <span class="tab-badge" id="countReady">0</span>
-        </button>
-        <button class="filter-tab" data-filter="served" role="tab" aria-selected="false" type="button">
-          <span>🏁 Yetkazildi</span>
-          <span class="tab-badge" id="countServed">0</span>
-        </button>
+    <!-- Main Panel View Switcher -->
+    <nav class="panel-views-nav" aria-label="Panel bo'limlari">
+      <button class="view-tab active" data-view="orders" type="button">
+        <span>📋 Buyurtmalar</span>
+      </button>
+      <button class="view-tab" data-view="tables" type="button">
+        <span>🪑 Stollar xaritasi</span>
+      </button>
+      <button class="view-tab" data-view="menu" type="button">
+        <span>🍽️ Stop-list / Narxlar</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: LIVE ORDERS -->
+    <div id="viewOrders" class="panel-view active">
+      <!-- Filter Tabs & Meta Bar -->
+      <section class="toolbar" aria-label="Buyurtmalarni filtrlash">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true" type="button">
+            <span>Hammasi</span>
+            <span class="tab-badge" id="countAll">0</span>
+          </button>
+          <button class="filter-tab" data-filter="new" role="tab" aria-selected="false" type="button">
+            <span>🆕 Yangi</span>
+            <span class="tab-badge" id="countNew">0</span>
+          </button>
+          <button class="filter-tab" data-filter="preparing" role="tab" aria-selected="false" type="button">
+            <span>🔥 Tayyorlanmoqda</span>
+            <span class="tab-badge" id="countPreparing">0</span>
+          </button>
+          <button class="filter-tab" data-filter="ready" role="tab" aria-selected="false" type="button">
+            <span>✅ Tayyor</span>
+            <span class="tab-badge" id="countReady">0</span>
+          </button>
+          <button class="filter-tab" data-filter="served" role="tab" aria-selected="false" type="button">
+            <span>🏁 Yetkazildi</span>
+            <span class="tab-badge" id="countServed">0</span>
+          </button>
+        </div>
+
+        <div class="toolbar-meta">
+          <button id="clearServedBtn" class="ctrl-btn btn-clear-served" type="button" title="Yetkazilgan va bekor qilinganlarni tozalash">
+            <span>🗑️ Yetkazilganlarni tozalash</span>
+          </button>
+          <span id="lastSyncText" class="sync-text">Yangilanmoqda...</span>
+        </div>
+      </section>
+
+      <!-- Active table filter pill -->
+      <div id="tableFilterBanner" class="table-filter-banner hidden">
+        <span id="tableFilterLabel">STOL #07 buyurtmalari</span>
+        <button id="clearTableFilterBtn" type="button" class="btn-link-clear">Barchasini ko'rsatish ✕</button>
       </div>
 
-      <div class="toolbar-meta">
-        <span id="lastSyncText" class="sync-text">Yangilanmoqda...</span>
-      </div>
-    </section>
+      <!-- Orders Grid -->
+      <section class="orders-section" aria-label="Buyurtmalar ro'yxati">
+        <div id="ordersGrid" class="orders-grid">
+          <!-- Rendered dynamically by js/panel.js -->
+        </div>
 
-    <!-- Orders Grid -->
-    <section class="orders-section" aria-label="Buyurtmalar ro'yxati">
-      <div id="ordersGrid" class="orders-grid">
-        <!-- Rendered dynamically by js/panel.js -->
-      </div>
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-emblem">✦</div>
+          <h3 id="emptyTitle" class="empty-title">Hozircha buyurtmalar yo'q</h3>
+          <p id="emptyDesc" class="empty-desc">
+            Mijozlar QR menyu orqali buyurtma yuborgan zahoti u shu yerda ovozli signal bilan paydo bo'ladi.
+          </p>
+        </div>
+      </section>
+    </div>
 
-      <!-- Empty State -->
-      <div id="emptyState" class="empty-state hidden">
-        <div class="empty-emblem">✦</div>
-        <h3 id="emptyTitle" class="empty-title">Hozircha buyurtmalar yo'q</h3>
-        <p id="emptyDesc" class="empty-desc">
-          Mijozlar QR menyu orqali buyurtma yuborgan zahoti u shu yerda ovozli signal bilan paydo bo'ladi.
-        </p>
+    <!-- VIEW 2: TABLES MAP -->
+    <div id="viewTables" class="panel-view hidden">
+      <div class="view-section-head">
+        <div>
+          <h2 class="view-section-title">🪑 Stollar xaritasi</h2>
+          <p class="view-section-sub">Band stollar, faol buyurtmalar va hisob summasi. Istalgan stolni bosing — buyurtmalari ochiladi.</p>
+        </div>
+        <div class="table-legend">
+          <span class="legend-item"><i class="dot-free"></i> Bo'sh</span>
+          <span class="legend-item"><i class="dot-busy"></i> Faol</span>
+          <span class="legend-item"><i class="dot-ready"></i> Tayyor</span>
+          <span class="legend-item"><i class="dot-call"></i> Chaqiruv</span>
+        </div>
       </div>
-    </section>
+      <div id="tablesGrid" class="tables-grid"></div>
+    </div>
+
+    <!-- VIEW 3: STOP-LIST & PRICE EDITOR -->
+    <div id="viewMenu" class="panel-view hidden">
+      <div class="view-section-head">
+        <div>
+          <h2 class="view-section-title">🍽️ Stop-list va Narxlar</h2>
+          <p class="view-section-sub">Tugagan taomni o'chirib qo'ysangiz, mijozlar telefonida darhol "Tugagan" bo'lib ko'rinadi.</p>
+        </div>
+        <span class="stop-count-pill" id="stopListCountPill">0 ta tugagan</span>
+      </div>
+      <div id="menuAdminList" class="menu-admin-grid"></div>
+    </div>
   </main>
+
+  <!-- Printable Receipt Modal -->
+  <div id="receiptModal" class="receipt-backdrop hidden" aria-hidden="true">
+    <div class="receipt-dialog" role="dialog" aria-modal="true">
+      <div class="receipt-actions-top">
+        <span>🖨️ Buyurtma cheki</span>
+        <button id="closeReceiptBtn" class="ctrl-btn icon-only" type="button" aria-label="Yopish">✕</button>
+      </div>
+      <div id="printableReceipt" class="receipt-paper"></div>
+      <div class="receipt-actions-bottom">
+        <button id="printReceiptBtn" class="btn-print-receipt" type="button">🖨️ Chop etish</button>
+        <button id="dismissReceiptBtn" class="ctrl-btn" type="button">Yopish</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Floating Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
+  <script src="js/data.js"></script>
   <script src="js/panel.js"></script>
 </body>
 </html>

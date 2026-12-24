@@ -28,6 +28,7 @@
     storyTimer: null,
     dislikes: new Set(),
     publicUrl: "",
+    menuOverrides: {},
     activeOrder: JSON.parse(localStorage.getItem("saffron_active_order") || "null"),
     orderPollTimer: null,
     isSubmittingOrder: false
@@ -581,13 +582,17 @@
           ${group.items
             .map((dish) => {
               const qty = getDishCartQty(dish.id);
-              const primaryBadge = dish.badges.slice(0, 1);
-              const badgesHtml = primaryBadge
-                .map((b) => `<span class="badge badge-${b}">${t("badges")[b]}</span>`)
-                .join("");
+              const isSoldOut = dish.available === false;
+              const primaryBadge = isSoldOut ? [] : dish.badges.slice(0, 1);
+              const badgesHtml = isSoldOut
+                ? `<span class="badge badge-soldout">${state.lang === "ru" ? "Закончилось" : state.lang === "en" ? "Sold Out" : "Tugagan"}</span>`
+                : primaryBadge
+                    .map((b) => `<span class="badge badge-${b}">${t("badges")[b]}</span>`)
+                    .join("");
 
-              const actionHtml =
-                qty > 0
+              const actionHtml = isSoldOut
+                ? `<button class="card-add-btn is-soldout" disabled>${state.lang === "ru" ? "Нет" : state.lang === "en" ? "Unavailable" : "Tugagan"}</button>`
+                : qty > 0
                   ? `<div class="qty-stepper" data-stop-prop>
                        <button class="qty-btn" data-card-dec="${dish.id}" aria-label="-">−</button>
                        <span class="qty-val">${qty}</span>
@@ -598,7 +603,7 @@
                      </button>`;
 
               return `
-                <article class="dish-card" data-dish-id="${dish.id}">
+                <article class="dish-card ${isSoldOut ? "is-soldout" : ""}" data-dish-id="${dish.id}">
                   <div class="dish-img-wrap">
                     <img src="${dish.image}" alt="${dish.name[state.lang]}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
                     <div class="dish-img-gradient"></div>
@@ -632,6 +637,10 @@
   function addToCart(dishId, qty = 1, addonIds = [], sourceEl = null) {
     const dish = DISHES.find((d) => d.id === dishId);
     if (!dish) return;
+    if (dish.available === false) {
+      showToast(state.lang === "ru" ? "Блюдо закончилось" : state.lang === "en" ? "Dish is sold out" : "Bu taom tugagan", "⚠️");
+      return;
+    }
 
     if (sourceEl) flyToCart(dishId, sourceEl);
 
@@ -1160,6 +1169,9 @@
           renderOrderTracker();
           updateActiveOrderBanner();
           showToast(`#${found.id}: ${getStatusLabel(found.status)}`, "✦");
+          if (found.status === "ready" && navigator.vibrate) {
+            try { navigator.vibrate([180, 90, 180]); } catch (_) {}
+          }
           if (found.status === "served" || found.status === "cancelled") {
             stopOrderPolling();
           }
@@ -1550,6 +1562,28 @@
     });
   }
 
+  // --- Live Menu Stop-List & Price Sync ---
+  const BASE_PRICES = Object.fromEntries(DISHES.map((d) => [d.id, d.price]));
+
+  async function fetchMenuState() {
+    try {
+      const res = await fetch("/api/menu-state", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const ovs = data && typeof data.overrides === "object" ? data.overrides : {};
+      const sig = JSON.stringify(ovs);
+      if (sig === JSON.stringify(state.menuOverrides)) return;
+      state.menuOverrides = ovs;
+      DISHES.forEach((d) => {
+        const ov = ovs[d.id];
+        d.available = !(ov && ov.available === false);
+        d.price = ov && typeof ov.price === "number" ? ov.price : BASE_PRICES[d.id];
+      });
+      renderMenu();
+      updateFloatingCart();
+    } catch (_) {}
+  }
+
   // --- Init ---
   function init() {
     applyTheme(state.theme);
@@ -1559,6 +1593,8 @@
     bindEvents();
     initHeroEmbers();
     fetchPublicUrl();
+    fetchMenuState();
+    setInterval(fetchMenuState, 10000);
 
     if (state.activeOrder) {
       updateActiveOrderBanner();
