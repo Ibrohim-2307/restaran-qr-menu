@@ -10,7 +10,7 @@
 
   const state = {
     lang: localStorage.getItem("saffron_lang") || "uz",
-    theme: localStorage.getItem("saffron_theme") || "dark",
+    theme: localStorage.getItem("saffron_theme_v2") || "light",
     viewMode: localStorage.getItem("saffron_view") || "grid",
     activeCategory: "all",
     activeTag: "all",
@@ -320,7 +320,7 @@
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("saffron_theme", theme);
+    localStorage.setItem("saffron_theme_v2", theme);
   }
 
   function applyViewMode(mode) {
@@ -1337,37 +1337,43 @@
         if (bubble) openStory(parseInt(bubble.dataset.storyIdx, 10));
       });
     }
-    els.closeStoryModal.addEventListener("click", closeStory);
-    els.storyTapPrev.addEventListener("click", () => {
-      if (state.storyIndex > 0) {
-        state.storyIndex--;
+    if (els.closeStoryModal) els.closeStoryModal.addEventListener("click", closeStory);
+    if (els.storyTapPrev) {
+      els.storyTapPrev.addEventListener("click", () => {
+        if (state.storyIndex > 0) state.storyIndex--;
         showCurrentStory();
-      } else {
-        showCurrentStory();
-      }
-    });
-    els.storyTapNext.addEventListener("click", () => {
-      if (state.storyIndex < STORIES.length - 1) {
-        state.storyIndex++;
-        showCurrentStory();
-      } else {
+      });
+    }
+    if (els.storyTapNext) {
+      els.storyTapNext.addEventListener("click", () => {
+        if (state.storyIndex < STORIES.length - 1) {
+          state.storyIndex++;
+          showCurrentStory();
+        } else {
+          closeStory();
+        }
+      });
+    }
+    if (els.storyCtaBtn) {
+      els.storyCtaBtn.addEventListener("click", () => {
+        const dishId = els.storyCtaBtn.dataset.dishId;
         closeStory();
-      }
-    });
-    els.storyCtaBtn.addEventListener("click", () => {
-      const dishId = els.storyCtaBtn.dataset.dishId;
-      closeStory();
-      if (dishId) openDishModal(dishId);
-    });
+        if (dishId) openDishModal(dishId);
+      });
+    }
 
     // Smart Waiter Service Modal
-    els.callWaiterBtn.addEventListener("click", () => {
-      const bell = els.callWaiterBtn.querySelector(".bell-icon");
-      bell.classList.remove("bell-ringing");
-      void bell.offsetWidth;
-      bell.classList.add("bell-ringing");
-      openModal(els.serviceModal);
-    });
+    if (els.callWaiterBtn) {
+      els.callWaiterBtn.addEventListener("click", () => {
+        const bell = els.callWaiterBtn.querySelector(".bell-icon");
+        if (bell) {
+          bell.classList.remove("bell-ringing");
+          void bell.offsetWidth;
+          bell.classList.add("bell-ringing");
+        }
+        openModal(els.serviceModal);
+      });
+    }
     els.closeServiceModal.addEventListener("click", () => closeModal(els.serviceModal));
     els.serviceModal.addEventListener("click", (e) => {
       const tile = e.target.closest("[data-service]");
